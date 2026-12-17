@@ -29,7 +29,7 @@ for (const it of due) {
     res = await (await ADAPTERS[acct.adapter]()).publish({ acct, item: it, db });
   } catch (e) {
     const kind = e.kind || "transient";
-    if (kind !== "permanent" && it.attempts < (it.max || 4)) { it.status = "retry"; it.next_try = min(BACKOFF_MIN[Math.min(it.attempts - 1, 2)]); it.error = `${kind}: ${e.message}`; log(db, `${it.key}: хато (${kind}), қайта уриниш ${it.next_try}`); out.push(`retry ${it.key}`); }
+    if (kind !== "permanent" && it.attempts < (it.max || 4)) { it.status = "retry"; it.next_try = min((it.backoff || BACKOFF_MIN)[Math.min(it.attempts - 1, (it.backoff || BACKOFF_MIN).length - 1)]); it.error = `${kind}: ${e.message}`; log(db, `${it.key}: хато (${kind}), қайта уриниш ${it.next_try}`); out.push(`retry ${it.key}`); }
     else { it.status = "failed"; it.error = `${kind}: ${e.message}`; alert(db, "fail:" + it.key, `${it.key} жойланмади: ${e.message}`); log(db, `${it.key}: failed ${e.message}`); out.push(`failed ${it.key}`); }
     await saveDb(db); if (!commit(`натижа: ${it.key} ${it.status}`)) process.exit(4); continue;
   }
