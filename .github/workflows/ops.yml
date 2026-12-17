@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      cmd:
+        description: "Шифрланган буйруқ (Cloudflare Worker юборади)"
+        required: false
+        default: ""
   issues:
     types: [opened]
 permissions:
@@ -26,7 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Worker ва назорат (AI/Claude керак эмас)
-        if: github.event_name != 'issues'
+        if: github.event_name != 'issues' && inputs.cmd == ''
         run: |
           node tools/worker.mjs
           node tools/guard.mjs
@@ -42,3 +47,10 @@ jobs:
             RESULT=applied*|RESULT=invalid|RESULT=notfound|RESULT=toolate)
               gh issue comment "$NUM" -b "Буйруқ: ${r#RESULT=}"; gh issue close "$NUM" ;;
           esac
+      - name: Worker орқали келган буйруқ (Cloudflare → GitHub)
+        if: github.event_name == 'workflow_dispatch' && inputs.cmd != ''
+        env:
+          ISSUE_BODY: ${{ inputs.cmd }}
+        run: |
+          r=$(node tools/cmd.mjs | grep '^RESULT=' | tail -1)
+          echo "$r"
