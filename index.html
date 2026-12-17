@@ -126,7 +126,7 @@ function renderPlan() {
     const sim = it.url && it.url.includes("sim.moonlight.invalid");
     const card = el("div", {class:"card"}, el("div", {class:"row"}, el("b", {}, fmt(it.due)), el("span", {class:"badge b-" + c}, t)),
       el("div", {class:"mute"}, "Аккаунт: " + (acct ? acct.handle + (acct.auto ? " · автоматик" : " · қўлда тасдиқ") : it.account) + " · Видео: " + it.video_id),
-      el("div", {class:"mute"}, "Уриниш: " + (it.attempts || 0) + "/" + (it.max || 4) + (it.next_try ? " · кейингиси: " + fmt(it.next_try) : "")));
+      el("div", {class:"mute"}, "Уриниш: " + (it.attempts || 0) + "/" + (it.max || 4) + (it.next_try && it.status === "retry" ? " · кейингиси: " + fmt(it.next_try) : "")));
     if (it.error) card.append(el("div", {class:"mute", style:"color:#ff6b6b"}, "Хато: " + it.error));
     if (it.post_id) card.append(el("div", {}, "ID: " + it.post_id + (sim ? "  (СИМУЛЯЦИЯ: ҳақиқий пост эмас)" : "")), sim ? el("div", {class:"mute"}, it.url) : el("a", {href:it.url, target:"_blank", rel:"noopener", style:"color:#7ff0c8"}, it.url));
     if (!it.approved && ["awaiting_approval", "scheduled"].includes(it.status)) card.append(el("div", {class:"row"}, el("button", {class:"ok", onclick:() => planDecide(it, "approve")}, "✅ Автоматик жойлашга рухсат"), el("button", {class:"bad", onclick:() => planDecide(it, "reject")}, "❌ Рад")));
