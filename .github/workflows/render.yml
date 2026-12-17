@@ -43,8 +43,8 @@ jobs:
             node tools/enc.mjs dec "$f" plan.json
             python3 cloud/render_plan.py plan.json out/video.mp4
             node tools/ingest.mjs add "$id" 1 plan.json out/video.mp4 ready
-            sch=$(node -p "const s=JSON.parse(require('fs').readFileSync('plan.json','utf8'))._schedule; s ? [s.key,s.account,s.due,s.approved?1:0,s.fail_first??''].join('|') : ''")
-            if [ -n "$sch" ]; then IFS='|' read -r k a d ap ff <<< "$sch"; node tools/plan.mjs add "$k" "$id" "$a" "$d" "$ap" $ff; fi
+            sch=$(node -p "const s=JSON.parse(require('fs').readFileSync('plan.json','utf8'))._schedule; s ? [s.key,s.account,s.due,s.approved?1:0,s.fail_first??''].join('~') : ''")
+            if [ -n "$sch" ]; then IFS='~' read -r k a d ap ff <<< "$sch"; node tools/plan.mjs add "$k" "$id" "$a" "$d" "$ap" $ff; fi
             git rm -q "$f"
             rm -f plan.json out/video.mp4
           done
