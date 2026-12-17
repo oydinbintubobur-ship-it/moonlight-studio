@@ -1,0 +1,37 @@
+{
+  "source": "local",
+  "cues": [
+    {
+      "text": "Робот бир кечада ухлай олмади.",
+      "start": 0.3,
+      "end": 2.48,
+      "tempo": 1.45,
+      "audio_seconds": 2.18,
+      "window": 2.2
+    },
+    {
+      "text": "У қўй санади: бир, икки, уч… миллион!",
+      "start": 2.7,
+      "end": 6.09,
+      "tempo": 1.35,
+      "audio_seconds": 3.39,
+      "window": 3.4
+    },
+    {
+      "text": "Ҳисоб тугамади.",
+      "start": 6.3,
+      "end": 8.28,
+      "tempo": 1.08,
+      "audio_seconds": 1.98,
+      "window": 2.0
+    },
+    {
+      "text": "Эрталаб эса… ухлаб қолди.",
+      "start": 8.5,
+      "end": 10.3,
+      "tempo": 1.6,
+      "audio_seconds": 1.98,
+      "window": 1.5
+    }
+  ]
+}
