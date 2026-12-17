@@ -1,5 +1,6 @@
 // node tools/ingest.mjs add <id> <version> <plan.json> <video.mp4> <status>   |   node tools/ingest.mjs status <id> <status>
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+mkdirSync("data/v", { recursive: true });
 import { encrypt, decrypt, pass } from "./enc.mjs";
 const P = pass(), IDX = "data/index.enc";
 const load = async () => (existsSync(IDX) ? JSON.parse(new TextDecoder().decode(await decrypt(readFileSync(IDX), P))) : []);
