@@ -18,6 +18,7 @@ jobs:
       STUDIO_PASSPHRASE: ${{ secrets.STUDIO_PASSPHRASE }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }          # ҳар доим энг янги main (навбатда кутганда эскирган SHA олинмасин)
       - name: Навбатни текшириш
         id: q
         run: |

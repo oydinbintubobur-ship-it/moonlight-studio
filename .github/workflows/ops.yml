@@ -22,6 +22,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }          # ҳар доим энг янги main (навбатда кутганда эскирган SHA олинмасин)
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Worker ва назорат (AI/Claude керак эмас)
